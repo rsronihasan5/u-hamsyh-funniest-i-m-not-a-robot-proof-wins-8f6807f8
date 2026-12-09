@@ -15,6 +15,10 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Self-check: the kit gates on one sentence of at most 25 words.
+    words = SENTENCE.split()
+    assert 1 <= len(words) <= 25, f"sentence is {len(words)} words, gate is 1-25"
+    assert SENTENCE.count(".") == 1, "entry must be a single sentence"
     out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
